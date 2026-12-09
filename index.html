@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atul Foundation · How the Avni app works | અતુલ ફાઉન્ડેશન</title>
+<style>
+:root{--page:#fffaf3;--ink:#22201c;--ink2:#6f6a61;--card:#fff;--line:#eee6da;
+--preg:#e84a8a;--child:#f59e0b;--comm:#e5484d;--school:#3b82f6;--act:#16a34a;--place:#8b5cf6;--reg:#0ea5a4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Noto Sans Gujarati","Gujarati Sangam MN",sans-serif}
+.gu{font-family:"Noto Sans Gujarati","Gujarati Sangam MN",sans-serif}
+body.both .gu{display:block;font-size:.85em;opacity:.75}
+body.l-en .gu{display:none}
+body.l-gu .en{display:none}
+body.l-gu .gu{display:block}
+main{max-width:1100px;margin:auto;padding:28px 22px 80px}
+header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+h1{font-size:38px;line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+h1 .hl{background:linear-gradient(90deg,var(--preg),var(--child),var(--comm),var(--school),var(--act));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:26px;margin:0 0 14px;letter-spacing:-.01em;display:flex;gap:10px;align-items:center}
+h2 .num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:18px;flex:none}
+.sub{color:var(--ink2);margin:0}
+.lang{display:inline-flex;background:#f1ebe1;border-radius:999px;padding:4px}
+.lang button{font:inherit;font-size:14px;border:0;background:none;padding:7px 14px;border-radius:999px;cursor:pointer;color:var(--ink2)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+section{margin-top:56px}
+.pop{opacity:0;transform:translateY(16px) scale(.98);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.pop.in{opacity:1;transform:none}
+
+/* 1. four steps */
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:820px){.steps4{grid-template-columns:1fr 1fr}}
+.s4{border-radius:22px;padding:20px;color:#fff;position:relative;min-height:170px}
+.s4 .ic{font-size:38px;line-height:1}
+.s4 b{display:block;font-size:20px;margin-top:10px}
+.s4 .big{font-size:30px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+.s4 .gu{opacity:.9!important}
+.s4:not(:last-child):after{content:"➜";position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--ink2);z-index:2}
+@media(max-width:820px){.s4:after{display:none}}
+
+/* 2. places */
+.places{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pl{background:var(--card);border:3px solid var(--place);border-radius:18px;padding:12px 16px;text-align:center;min-width:110px}
+.pl .ic{font-size:28px}.pl b{display:block}.pl .c{font-size:14px;color:var(--ink2)}
+.pl.f{border-color:var(--reg)}.pl.s{border-color:var(--school)}
+.arrow{font-size:24px;color:var(--place)}
+.split{display:flex;flex-direction:column;gap:10px}
+
+/* 3. registration */
+.reg{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border-radius:24px;padding:22px;border:1px solid var(--line)}
+.bubble{border-radius:20px;padding:14px 18px;text-align:center;min-width:150px;background:color-mix(in srgb,var(--c) 14%,white);border:2px solid var(--c)}
+.bubble .ic{font-size:34px}.bubble b{display:block;font-size:17px}.bubble .c{font-weight:800;font-size:20px;color:var(--c)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border-radius:999px;padding:6px 12px;color:#fff;font-size:14px;font-weight:600}
+.rule{flex-basis:100%;font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:12px;margin-top:4px}
+
+/* 4. programme picker */
+.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:900px){.pick{grid-template-columns:repeat(2,1fr)}}
+.pick button{font:inherit;text-align:left;border:0;border-radius:20px;padding:16px;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--c) 14%,white);border:3px solid transparent;transition:transform .2s}
+.pick button:hover{transform:translateY(-3px)}
+.pick button[aria-selected="true"]{border-color:var(--c);background:var(--c);color:#fff}
+.pick .ic{font-size:34px;display:block}
+.pick b{font-size:16px}
+
+/* journey (metro line) */
+.journey{margin-top:18px;background:var(--card);border-radius:26px;padding:26px 22px 22px;border:1px solid var(--line);border-top:8px solid var(--c)}
+.who{display:inline-flex;gap:8px;align-items:center;background:color-mix(in srgb,var(--c) 14%,white);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.who .gu{display:inline!important;margin-left:6px}
+.line{display:flex;align-items:flex-start;margin:26px 0 8px;position:relative}
+.line:before{content:"";position:absolute;left:40px;right:40px;top:38px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--c) 25%,white)}
+.line .run{position:absolute;left:40px;top:38px;height:8px;border-radius:4px;background:var(--c);width:0;transition:width 1.4s ease .2s}
+.journey.in .line .run{width:calc(100% - 80px)}
+.bus{position:absolute;top:31px;left:40px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,white);animation:ride 6s ease-in-out infinite;z-index:3}
+@keyframes ride{0%{left:40px}90%,100%{left:calc(100% - 62px)}}
+.st{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:2;padding:0 4px;opacity:0;transform:translateY(10px);transition:.5s}
+.journey.in .st{opacity:1;transform:none}
+.st .o{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:#fff;border:5px solid var(--c);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.st.k-if .o{border-style:dashed}
+.st.k-exit .o{border-color:#a8a29e;filter:grayscale(.2)}
+.st.k-enrol .o{background:var(--c)}
+.st b{margin-top:10px;font-size:16px;line-height:1.25}
+.st .w{font-size:13.5px;color:var(--ink2);margin-top:4px;max-width:180px}
+.st .n{margin-top:6px;font-size:13px;font-weight:700;color:var(--c)}
+.loop{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:2px 10px}
+.loop .gu{display:inline!important;margin-left:4px;opacity:.9}
+@media(max-width:760px){.line{flex-direction:column;align-items:stretch;gap:14px}.line:before,.line .run,.bus{display:none}.st{flex-direction:row;text-align:left;gap:12px;align-items:center}.st .o{width:60px;height:60px;font-size:26px;flex:none}.st b{margin-top:0}}
+
+/* timeline */
+.tlbox{margin-top:20px;border-radius:18px;background:color-mix(in srgb,var(--c) 8%,white);padding:16px 18px}
+.tlbox h3{margin:0;font-size:16px}
+.tl{position:relative;height:120px;margin:4px 8px 0}
+.tl .ax{position:absolute;left:0;right:0;top:58px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--c) 30%,white)}
+.dot{position:absolute;top:47px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;opacity:0;transform:scale(.3);transition:.35s cubic-bezier(.2,1.4,.4,1)}
+.journey.in .dot{opacity:1;transform:none}
+.dot .l{position:absolute;top:32px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;color:var(--ink);text-align:center;line-height:1.15}
+.dot.up .l{top:auto;bottom:32px}
+.dot .l .gu{font-size:1em}
+
+.tips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tip{flex:1 1 240px;border-radius:16px;padding:12px 14px;font-size:14.5px;background:#f6f2ea}
+.tip.todo{background:#fff4d6;border:2px solid #f5c542}
+.tip b{display:block}
+
+/* 5. people */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.roles{grid-template-columns:1fr}}
+.role{background:var(--card);border-radius:20px;padding:16px;border:1px solid var(--line)}
+.role .ic{font-size:30px}.role b{display:block;margin:4px 0 10px}
+.role .chips .chip{font-size:13px;padding:4px 10px}
+.role .view{background:#d6d3d1;color:var(--ink)}
+footer{margin-top:50px;font-size:13.5px;color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.pop,.st,.dot{opacity:1!important;transform:none!important}.journey .line .run{width:calc(100% - 80px)}.bus{display:none}}
+@media print{.lang,.pick{display:none}.pop,.st,.dot{opacity:1!important;transform:none!important}.bus{display:none}}
+</style>
+</head>
+<body class="both">
+<main>
+<header class="pop">
+ <div>
+  <h1><span class="en">How <span class="hl">Atul Foundation</span> works in Avni</span><span class="gu">અતુલ ફાઉન્ડેશન Avni માં કેવી રીતે કામ કરે છે</span></h1>
+  <p class="sub"><span class="en">Valsad · Pardi · Dharampur. Five programmes, one simple path each.</span><span class="gu">વલસાડ · પારડી · ધરમપુર. પાંચ કાર્યક્રમ, દરેકનો એક સરળ રસ્તો.</span></p>
+ </div>
+ <div class="lang" role="group" aria-label="Language / ભાષા"><button data-l="both" aria-pressed="true">EN + ગુ</button><button data-l="l-en" aria-pressed="false">English</button><button data-l="l-gu" aria-pressed="false">ગુજરાતી</button></div>
+</header>
+
+<section class="pop">
+ <h2><span class="num" style="background:var(--ink)">★</span><span><span class="en">Four steps for everything</span><span class="gu">દરેક કામ માટે ચાર પગલાં</span></span></h2>
+ <div class="steps4">
+  <div class="s4" style="background:var(--place)"><div class="ic">📍</div><b><span class="en">Place</span><span class="gu">સ્થળ</span></b><div class="big">33</div><span class="en">villages, 35 schools</span><span class="gu">ગામ, ૩૫ શાળાઓ</span></div>
+  <div class="s4" style="background:var(--reg)"><div class="ic">🏠</div><b><span class="en">Register</span><span class="gu">નોંધણી</span></b><div class="big">53,825</div><span class="en">people in 8,834 homes</span><span class="gu">૮,૮૩૪ ઘરોમાં લોકો</span></div>
+  <div class="s4" style="background:var(--preg)"><div class="ic">🎯</div><b><span class="en">Join a programme</span><span class="gu">કાર્યક્રમમાં જોડાઓ</span></b><div class="big">12,624</div><span class="en">enrolments</span><span class="gu">જોડાણ</span></div>
+  <div class="s4" style="background:var(--school)"><div class="ic">📅</div><b><span class="en">Visits</span><span class="gu">મુલાકાતો</span></b><div class="big">45,818</div><span class="en">done · app plans the next</span><span class="gu">થઈ · આગળની એપ નક્કી કરે</span></div>
+ </div>
+</section>
+
+<section class="pop">
+ <h2><span class="num" style="background:var(--place)">1</span><span><span class="en">Where we work</span><span class="gu">આપણે ક્યાં કામ કરીએ છીએ</span></span></h2>
+ <div class="places">
+  <div class="pl"><div class="ic">🗺️</div><b><span class="en">Gujarat</span><span class="gu">ગુજરાત</span></b><span class="c"><span class="en">state</span><span class="gu">રાજ્ય</span></span></div><span class="arrow">➜</span>
+  <div class="pl"><div class="ic">🏙️</div><b><span class="en">Valsad</span><span class="gu">વલસાડ</span></b><span class="c"><span class="en">district</span><span class="gu">જિલ્લો</span></span></div><span class="arrow">➜</span>
+  <div class="pl"><div class="ic">🧭</div><b>3 <span class="en">talukas</span><span class="gu">તાલુકા</span></b><span class="c">Valsad · Pardi · Dharampur</span></div><span class="arrow">➜</span>
+  <div class="pl"><div class="ic">🏘️</div><b>33 <span class="en">villages</span><span class="gu">ગામ</span></b></div><span class="arrow">➜</span>
+  <div class="split">
+   <div class="pl f"><div class="ic">🏠</div><b>252 <span class="en">faliyas</span><span class="gu">ફળિયાં</span></b><span class="c"><span class="en">families live here</span><span class="gu">અહીં કુટુંબો રહે છે</span></span></div>
+   <div class="pl s"><div class="ic">🏫</div><b>35 <span class="en">schools</span><span class="gu">શાળાઓ</span></b><span class="c"><span class="en">students sit here</span><span class="gu">અહીં વિદ્યાર્થીઓ</span></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="pop">
+ <h2><span class="num" style="background:var(--reg)">2</span><span><span class="en">Who gets registered</span><span class="gu">કોની નોંધણી થાય છે</span></span></h2>
+ <div class="reg">
+  <div class="bubble" style="--c:var(--reg)"><div class="ic">🏠</div><b><span class="en">Household</span><span class="gu">કુટુંબ</span></b><div class="c">8,834</div></div>
+  <span class="arrow" style="color:var(--reg)">➜</span>
+  <div class="bubble" style="--c:var(--reg)"><div class="ic">👨‍👩‍👧</div><b><span class="en">Each member</span><span class="gu">દરેક સભ્ય</span></b><div class="c">53,825</div></div>
+  <span class="arrow" style="color:var(--reg)">➜</span>
+  <div class="chips">
+   <span class="chip" style="background:var(--preg)">🤰 <span class="en">Pregnancy</span><span class="gu">ગર્ભાવસ્થા</span></span>
+   <span class="chip" style="background:var(--child)">👶 <span class="en">Child</span><span class="gu">બાળક</span></span>
+   <span class="chip" style="background:var(--comm)">🩸 <span class="en">Community anaemia</span><span class="gu">સમુદાય એનિમિયા</span></span>
+   <span class="chip" style="background:var(--school)">🎒 <span class="en">School health</span><span class="gu">શાળા આરોગ્ય</span></span>
+  </div>
+  <div class="rule">💡 <span class="en">A person is always added from their household. The app shows only the programmes that fit their age, gender and school.</span><span class="gu">વ્યક્તિ હંમેશાં પોતાના કુટુંબમાંથી ઉમેરાય છે. ઉંમર, જાતિ અને શાળા મુજબ યોગ્ય કાર્યક્રમ જ એપ બતાવે છે.</span></div>
+ </div>
+</section>
+
+<section class="pop" id="progs">
+ <h2><span class="num" style="background:var(--comm)">3</span><span><span class="en">Pick a programme</span><span class="gu">કાર્યક્રમ પસંદ કરો</span></span></h2>
+ <div class="pick" role="tablist" id="pick"></div>
+ <div class="journey" id="journey" role="tabpanel"></div>
+</section>
+
+<section class="pop">
+ <h2><span class="num" style="background:var(--act)">4</span><span><span class="en">Who does what</span><span class="gu">કોણ શું કરે છે</span></span></h2>
+ <div class="roles" id="roles"></div>
+</section>
+
+<footer><span class="en">Built 9 Dec 2026 from the Atul Foundation requirement sheet, the Avni app setup and live counts. Gujarati is a first draft: please have it checked before sharing.</span><span class="gu">૯ ડિસેમ્બર ૨૦૨૬, જરૂરિયાત શીટ, Avni એપ ગોઠવણી અને સંખ્યાઓ પરથી બનાવેલ.</span></footer>
+</main>
+<script>
+const T=(en,gu)=>`<span class="en">${en}</span><span class="gu">${gu}</span>`;
+const guN=s=>String(s).replace(/\d/g,d=>'૦૧૨૩૪૫૬૭૮૯'[d]);
+// kind: if = who can join, enrol, visit (planned), any (fill any time), exit
+const P=[
+ {id:'preg',c:'var(--preg)',ic:'🤰',name:T('Pregnancy','ગર્ભાવસ્થા'),who:T('Community health supervisor','સમુદાય આરોગ્ય સુપરવાઇઝર'),
+  st:[{k:'if',ic:'👩',t:T('Women 12–50','૧૨–૫૦ વર્ષની સ્ત્રી'),w:T('can join','જોડાઈ શકે')},
+      {k:'enrol',ic:'✍️',t:T('Enrol','જોડાણ'),n:'731'},
+      {k:'visit',ic:'🩺',t:T('ANC check-up','ANC તપાસ'),loop:T('every 30 days','દર ૩૦ દિવસે'),n:'728'},
+      {k:'any',ic:'🏥',t:T('Delivery','પ્રસૂતિ'),w:T('once, when baby is born','એક વાર, જન્મ સમયે'),n:'451'},
+      {k:'visit',ic:'🤱',t:T('PNC check-ups','PNC તપાસ'),loop:T('10 visits','૧૦ મુલાકાત'),n:'1,796'},
+      {k:'exit',ic:'🚪',t:T('Exit','બહાર'),w:T('6 months after delivery','પ્રસૂતિના ૬ મહિના પછી')}],
+  tl:{h:T('PNC visits after delivery','પ્રસૂતિ પછી PNC મુલાકાતો'),pts:'2d,7d,14d,21d,28d,42d,3m,4m,5m,6m',max:183,start:'🏥'},
+  tips:[{b:T('Visit cancelled?','મુલાકાત રદ?'),x:T('Next one counts from the cancel date.','આગળની મુલાકાત રદ તારીખથી ગણાય.')},
+        {b:T('Late?','મોડું?'),x:T('Overdue 10 days after the date.','તારીખના ૧૦ દિવસ પછી મુદત વીતી.')},
+        {todo:1,b:T('Waiting for Atul to test (#8424)','અતુલની ચકાસણી બાકી (#8424)'),x:T('Late joiners start at the right PNC; none after 6 months.','મોડા જોડાનારને યોગ્ય PNC; ૬ મહિના પછી નહીં.')}]},
+ {id:'child',c:'var(--child)',ic:'👶',name:T('Child 0–2','બાળક ૦–૨'),who:T('Community health supervisor','સમુદાય આરોગ્ય સુપરવાઇઝર'),
+  st:[{k:'if',ic:'🍼',t:T('Under 2 years','૨ વર્ષથી નાનું'),w:T('can join','જોડાઈ શકે')},
+      {k:'enrol',ic:'✍️',t:T('Enrol','જોડાણ'),n:'1,022'},
+      {k:'visit',ic:'📏',t:T('Child follow-up','બાળક ફોલો-અપ'),loop:T('11 visits','૧૧ મુલાકાત'),w:T('growth, food, vaccines','વૃદ્ધિ, પોષણ, રસી'),n:'2,368'},
+      {k:'exit',ic:'🎂',t:T('Exit at 2 years','૨ વર્ષે બહાર')}],
+  tl:{h:T('Follow-up visits','ફોલો-અપ મુલાકાતો'),pts:'2d,14d,28d,3m,6m,9m,12m,15m,18m,21m,24m',max:730,start:'✍️'},
+  tips:[{b:T('Counted from','ગણતરી'),x:T('the enrolment date today.','હાલ જોડાણની તારીખથી.')},
+        {todo:1,b:T('Waiting for Atul to test (#8426)','અતુલની ચકાસણી બાકી (#8426)'),x:T('Count from date of birth; a child joining at 3 months starts at the 3-month visit.','જન્મ તારીખથી ગણતરી; ૩ મહિને જોડાય તો ૩ મહિનાની મુલાકાતથી શરૂ.')}]},
+ {id:'comm',c:'var(--comm)',ic:'🩸',name:T('Community anaemia','સમુદાય એનિમિયા'),who:T('Community health supervisor','સમુદાય આરોગ્ય સુપરવાઇઝર'),
+  st:[{k:'if',ic:'🧑',t:T('Not a school student','શાળાના વિદ્યાર્થી નહીં'),w:T('boys 5–19, girls/women 5–49','છોકરા ૫–૧૯, છોકરી/સ્ત્રી ૫–૪૯')},
+      {k:'enrol',ic:'✍️',t:T('Enrol','જોડાણ'),n:'10,871'},
+      {k:'any',ic:'🧪',t:T('Hb screening','Hb તપાસ'),w:T('any time','ગમે ત્યારે'),n:'17,736'},
+      {k:'visit',ic:'🔁',t:T('Follow-up','ફોલો-અપ'),loop:T('every 3 months','દર ૩ મહિને'),n:'4,905'},
+      {k:'exit',ic:'🚪',t:T('Exit','બહાર'),w:T('moved away, death, not willing','સ્થળાંતર, મૃત્યુ, ઇચ્છા નથી')}],
+  tl:{h:T('Follow-up rhythm','ફોલો-અપની ગતિ'),pts:'3m,6m,9m,12m',max:365,start:'🧪'},
+  tips:[{todo:1,b:T('To decide','નક્કી કરવાનું'),x:T('Plan says follow-up only if anaemic. The app plans it for everyone, so 9,219 are overdue.','યોજના: માત્ર એનિમિયા હોય તો ફોલો-અપ. એપ બધા માટે નક્કી કરે છે, તેથી ૯,૨૧૯ મુદત વીતી.')}]},
+ {id:'school',c:'var(--school)',ic:'🎒',name:T('School health','શાળા આરોગ્ય'),who:T('School health supervisor','શાળા આરોગ્ય સુપરવાઇઝર'),
+  st:[{k:'if',ic:'🧒',t:T('Student 5–19','વિદ્યાર્થી ૫–૧૯'),w:T('class 5 to 12, no enrolment','ધોરણ ૫–૧૨, જોડાણ નહીં')},
+      {k:'any',ic:'🧪',t:T('Screening','તપાસ'),w:T('once a year, from June','વર્ષમાં એક વાર, જૂનથી'),n:'12,867'},
+      {k:'if',ic:'❓',t:T('Hb low?','Hb ઓછું?'),w:T('yes → follow-up','હા → ફોલો-અપ')},
+      {k:'visit',ic:'🔁',t:T('Follow-up','ફોલો-અપ'),loop:T('every 3 months','દર ૩ મહિને'),n:'4,864'},
+      {k:'exit',ic:'🎓',t:T('Stops','બંધ'),w:T('passes class 12, leaves school','ધોરણ ૧૨ પાસ, શાળા છોડે')}],
+  tl:{h:T('Follow-up rhythm (only if Hb low)','ફોલો-અપની ગતિ (Hb ઓછું હોય તો જ)'),pts:'3m,6m,9m',max:300,start:'🧪'},
+  tips:[{b:T('Leaves school?','શાળા છોડે?'),x:T('They can move to community anaemia.','સમુદાય એનિમિયામાં જઈ શકે.')}]},
+ {id:'act',c:'var(--act)',ic:'🏫',name:T('Schools & activities','શાળા અને પ્રવૃત્તિઓ'),who:T('School & community supervisors','શાળા અને સમુદાય સુપરવાઇઝર'),
+  st:[{k:'enrol',ic:'🏫',t:T('Register school','શાળા નોંધણી'),n:'40'},
+      {k:'any',ic:'📝',t:T('School profile','શાળા પ્રોફાઇલ'),loop:T('twice a year','વર્ષમાં બે વાર'),n:'98'},
+      {k:'enrol',ic:'👥',t:T('Activity group','પ્રવૃત્તિ જૂથ'),n:'46'},
+      {k:'any',ic:'🎤',t:T('Activity + attendance','પ્રવૃત્તિ + હાજરી'),loop:T('~4 a year','વર્ષમાં ~૪'),n:'5'}],
+  tips:[{todo:1,b:T('Barely used','ભાગ્યે જ ઉપયોગ'),x:T('Only 5 activity forms so far.','અત્યાર સુધી ફક્ત ૫ પ્રવૃત્તિ ફોર્મ.')}]}];
+
+const R=[
+ {ic:'🏘️',t:T('Field supervisor – community health','ફિલ્ડ સુપરવાઇઝર – સમુદાય આરોગ્ય'),y:['preg','child','comm'],v:['school']},
+ {ic:'🏫',t:T('Field supervisor – school health','ફિલ્ડ સુપરવાઇઝર – શાળા આરોગ્ય'),y:['school','act'],v:[]},
+ {ic:'🧭',t:T('Field supervisor – taluka','ફિલ્ડ સુપરવાઇઝર – તાલુકા'),y:['preg','child','comm','school','act'],v:[]},
+ {ic:'🎓',t:T('Training coordinator · Project officer','તાલીમ સંયોજક · પ્રોજેક્ટ અધિકારી'),y:['preg','child','comm','school','act'],v:[]},
+ {ic:'📊',t:T('Data manager','ડેટા મેનેજર'),y:['preg','child','comm','school','act'],v:[],x:T('+ Metabase reports','+ Metabase રિપોર્ટ')},
+ {ic:'👀',t:T('Project coordinator · Programme manager','પ્રોજેક્ટ સંયોજક · પ્રોગ્રામ મેનેજર'),y:[],v:['preg','child','comm','school','act']}];
+
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const days=s=>s.endsWith('d')?+s.slice(0,-1):+s.slice(0,-1)*30.4;
+const lab=s=>s.endsWith('d')?T('day '+s.slice(0,-1),guN(s.slice(0,-1))+' દિવસ'):T(s.slice(0,-1)+' mo',guN(s.slice(0,-1))+' મહિના');
+function show(id){const p=byId[id],j=document.getElementById('journey');
+ document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id==id));
+ j.style.setProperty('--c',p.c);j.classList.remove('in');
+ j.innerHTML=`<span class="who">👤 ${p.who}</span>
+  <div class="line"><div class="run"></div><div class="bus" aria-hidden="true"></div>${p.st.map((s,i)=>`<div class="st k-${s.k}" style="transition-delay:${150+i*130}ms"><div class="o" aria-hidden="true">${s.ic}</div><b>${s.t}</b>${s.w?`<div class="w">${s.w}</div>`:''}${s.loop?`<span class="loop">🔁 ${s.loop}</span>`:''}${s.n?`<div class="n">${s.n}</div>`:''}</div>`).join('')}</div>
+  ${p.tl?`<div class="tlbox"><h3>${p.tl.h}</h3><div class="tl" role="img" aria-label="${p.tl.pts}"><div class="ax"></div><div style="position:absolute;left:-8px;top:46px;font-size:22px">${p.tl.start}</div>${p.tl.pts.split(',').map((x,i)=>`<div class="dot${i%2?' up':''}" style="left:${5+93*Math.sqrt(days(x)/p.tl.max)}%;transition-delay:${500+i*110}ms">${guN0(i+1)}<span class="l">${lab(x)}</span></div>`).join('')}</div></div>`:''}
+  <div class="tips">${p.tips.map(t=>`<div class="tip${t.todo?' todo':''}"><b>${t.todo?'⚠️ ':'💡 '}${t.b}</b>${t.x}</div>`).join('')}</div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>j.classList.add('in')))}
+const guN0=n=>n; // numbers inside dots stay as digits for both languages
+document.getElementById('pick').innerHTML=P.map(p=>`<button role="tab" data-id="${p.id}" style="--c:${p.c}" aria-selected="false"><span class="ic">${p.ic}</span><b>${p.name}</b></button>`).join('');
+document.querySelectorAll('#pick button').forEach(b=>b.onclick=()=>show(b.dataset.id));
+document.getElementById('roles').innerHTML=R.map(r=>`<div class="role"><div class="ic">${r.ic}</div><b>${r.t}</b><div class="chips">${r.y.map(id=>`<span class="chip" style="background:${byId[id].c}">✓ ${byId[id].name}</span>`).join('')}${r.v.map(id=>`<span class="chip view">👁 ${byId[id].name}</span>`).join('')}</div>${r.x?`<div class="w" style="margin-top:8px;font-size:14px;color:var(--ink2)">${r.x}</div>`:''}</div>`).join('');
+// language
+const setL=l=>{document.body.className=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));try{localStorage.setItem('atul-flow-lang',l)}catch(e){}};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+try{const s=localStorage.getItem('atul-flow-lang');if(s)setL(s)}catch(e){}
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id=='progs')show('preg')}}),{threshold:.1});
+document.querySelectorAll('.pop').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
